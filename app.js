@@ -245,10 +245,14 @@ function advanceToNextStep(fromStepId) {
 }
 
 function updateProgress() {
-  const pct = Math.round((stepDone.size / steps.length) * 100);
+  // The final loveNote step has no checkable items, so it never enters
+  // stepDone — completion is measured against the trackable steps only.
+  const trackableSteps = steps.filter(s => !s.loveNote);
+  const doneCount = trackableSteps.filter(s => stepDone.has(s.id)).length;
+  const pct = Math.round((doneCount / trackableSteps.length) * 100);
   document.getElementById('prog-fill').style.width = pct + '%';
   document.getElementById('prog-pct').textContent = pct + '% done';
-  document.getElementById('finish-card').style.display = stepDone.size === steps.length ? 'block' : 'none';
+  document.getElementById('finish-card').style.display = doneCount === trackableSteps.length ? 'block' : 'none';
   updateActiveTimerBar();
 }
 
