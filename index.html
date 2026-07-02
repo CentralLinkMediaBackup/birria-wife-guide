@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Birria Tacos — For Babe 🌮</title>
+<meta name="theme-color" content="#1c120a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-emoji">🌮</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">For Babe · Start at 2:00 PM</div>
+    <h1 class="hero-title">Birria Tacos</h1>
+    <p class="hero-sub">Follow each step in order. Every step has pictures. You got this! 💪</p>
+    <div class="hero-pills">
+      <span class="hero-pill">⏱ Start: 2:00 PM</span>
+      <span class="hero-pill">✅ Done: 5:15 PM</span>
+      <span class="hero-pill">🌡 Stove: Lo–2–4–Med–6–8–High</span>
+      <span class="hero-pill">📞 Call your husband if unsure</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOVE NOTE -->
+<div class="love-note">
+  <div class="love-note-icon">💕</div>
+  <div class="love-note-text">Babe — follow each step carefully and check off each bullet as you go. Call me anytime, I don't care that I'm at work. I love you!</div>
+</div>
+
+<!-- STICKY: PROGRESS + TABS -->
+<div class="sticky-bar">
+  <div class="progress-row">
+    <span class="prog-label">Progress</span>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-pct" id="prog-pct">0% done</span>
+  </div>
+  <div class="active-timer-bar" id="active-timer-bar"></div>
+  <div class="tabs-row">
+    <button class="tab-btn active" data-tab="steps" type="button">Steps</button>
+    <button class="tab-btn" data-tab="ingredients" type="button">Ingredients</button>
+    <button class="tab-btn" data-tab="tips" type="button">Tips</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- STEPS TAB -->
+  <div id="tab-steps" class="tab-panel active">
+    <div class="schedule">
+      <div class="schedule-title">📅 Today's Timeline</div>
+      <div class="schedule-row">
+        <div class="schedule-item"><div class="schedule-time">2:00 PM</div><div class="schedule-label">Toast chiles</div></div>
+        <div class="schedule-item"><div class="schedule-time">2:25 PM</div><div class="schedule-label">Blend sauce</div></div>
+        <div class="schedule-item"><div class="schedule-time">2:30 PM</div><div class="schedule-label">Sear beef</div></div>
+        <div class="schedule-item"><div class="schedule-time">2:45 PM</div><div class="schedule-label">Braise</div></div>
+        <div class="schedule-item"><div class="schedule-time">5:15 PM</div><div class="schedule-label">Done! 🎉</div></div>
+      </div>
+    </div>
+
+    <div id="steps-container"></div>
+
+    <!-- FINISH -->
+    <div class="finish-card" id="finish-card" style="display:none;">
+      <div class="finish-emoji">🌮🎉</div>
+      <div class="finish-title">You did it!</div>
+      <div class="finish-text">The birria is braising and smelling incredible. Just keep it on Lo and your husband handles the rest when he gets home.</div>
+      <div class="finish-love">You are an amazing cook and I love you baby ❤️</div>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS TAB -->
+  <div id="tab-ingredients" class="tab-panel">
+    <div class="ing-group">
+      <div class="ing-group-title">Chiles</div>
+      <div class="ing-list">
+        <div class="ing-item"><span class="ing-bullet">•</span><span>3–4 guajillo chiles</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>2–3 ancho chiles</span></div>
+      </div>
+    </div>
+    <div class="ing-group">
+      <div class="ing-group-title">Chile Sauce</div>
+      <div class="ing-list">
+        <div class="ing-item"><span class="ing-bullet">•</span><span>3 roma tomatoes (whole, raw)</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>1 white onion (quartered)</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>1 cup beef broth (plus ½ cup more if the sauce is too chunky)</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>1 tsp cumin</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>1 tsp oregano</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>½ tsp smoked paprika</span></div>
+      </div>
+    </div>
+    <div class="ing-group">
+      <div class="ing-group-title">Beef</div>
+      <div class="ing-list">
+        <div class="ing-item"><span class="ing-bullet">•</span><span>1 whole chuck roast (cut into 2 pieces to sear, then 4 pieces to braise)</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Salt and pepper, to season all sides</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Cooking oil (enough to coat the bottom of the pot)</span></div>
+      </div>
+    </div>
+    <div class="ing-group">
+      <div class="ing-group-title">Braise</div>
+      <div class="ing-list">
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Extra beef broth — enough to mostly cover the beef in the pot</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>⅓ cup beef broth on hand for top-ups during the 30 min checks</span></div>
+      </div>
+    </div>
+    <div class="ing-group">
+      <div class="ing-group-title">Equipment</div>
+      <div class="ing-list">
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Blender</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Searing pot/pan</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>The biggest pot you have, for the braise</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>Spatula and tongs</span></div>
+        <div class="ing-item"><span class="ing-bullet">•</span><span>White bowl with holes (for draining chiles)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS TAB -->
+  <div id="tab-tips" class="tab-panel">
+    <div class="tips-list" id="tips-list"></div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
